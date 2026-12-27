@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090711"><title>ROY AI — Lisa</title>
+<style>
+:root{--bg:#090711;--panel:#12101d;--panel2:#191527;--line:#302642;--pink:#ff5bbd;--violet:#9b78ff;--muted:#a49bb5;--white:#f8f4ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#38204f 0,transparent 48%),var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;height:100dvh;overflow:hidden}
+.app{height:100dvh;max-width:850px;margin:auto;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line)}
+.avatar{width:43px;height:43px;border-radius:15px;background:linear-gradient(135deg,var(--pink),var(--violet));display:grid;place-items:center;font-size:22px;box-shadow:0 0 25px #bd55b955}
+.brand{flex:1}.brand b{font-size:17px;letter-spacing:1.4px}.brand small{display:block;color:var(--muted);margin-top:3px}.online{width:7px;height:7px;background:#6df0b2;border-radius:50%;display:inline-block;margin-right:5px}
+button{font:inherit;color:inherit;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:9px 12px}
+.iconbtn{font-size:18px;padding:8px 11px}
+.banner{margin:12px 0;padding:10px 12px;border:1px solid #5d3b6e;border-radius:13px;background:#21162c;color:#d9c8ed;font-size:12px;line-height:1.45}
+.chat{flex:1;overflow:auto;padding:8px 2px 16px;scroll-behavior:smooth}
+.welcome{text-align:center;margin:8vh auto 28px;max-width:420px}.orb{width:78px;height:78px;border-radius:27px;margin:auto auto 18px;background:linear-gradient(135deg,#ff5bbd,#8066ff);display:grid;place-items:center;font-size:35px;box-shadow:0 0 55px #a24cff55}.welcome h1{font-size:26px;margin:0 0 8px}.welcome p{color:var(--muted);font-size:14px;line-height:1.6}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px}.chips button{font-size:12px;color:#e7d9ff}
+.msg{display:flex;margin:14px 0;gap:9px;align-items:flex-end}.msg.user{justify-content:flex-end}.bubble{max-width:84%;padding:12px 14px;border-radius:17px;line-height:1.55;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}.assistant .bubble{background:#1b1728;border:1px solid #332943;border-bottom-left-radius:5px}.user .bubble{background:linear-gradient(135deg,#743e9d,#b33d91);border-bottom-right-radius:5px}.mini{font-size:11px;color:var(--muted);margin:3px 5px 0}
+.composer{padding:10px 0 calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:linear-gradient(transparent,var(--bg) 18%)}
+.inputrow{display:flex;gap:8px;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px}
+textarea{flex:1;resize:none;border:0;outline:0;background:transparent;color:var(--white);font:15px/1.45 inherit;min-height:42px;max-height:130px;padding:10px 5px}
+.send{border:0;background:linear-gradient(135deg,var(--pink),#8c5cff);font-weight:700;padding:12px 15px;min-width:54px}
+.foot{text-align:center;color:#777087;font-size:10px;margin-top:7px}
+.overlay{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.overlay.show{display:flex}.sheet{width:100%;max-width:600px;background:#171323;border:1px solid var(--line);border-radius:22px;padding:20px;max-height:88dvh;overflow:auto}.sheet h2{margin:0 0 6px}.sheet p,.hint{font-size:13px;color:var(--muted);line-height:1.5}label{display:block;font-size:13px;margin:15px 0 7px;color:#ddd2ee}input,select{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#0d0a16;color:white;font-size:15px}.actions{display:flex;gap:9px;margin-top:16px}.primary{background:linear-gradient(135deg,var(--pink),#8c5cff);border:0;font-weight:700;flex:1}.danger{color:#ff9fcf}.status{font-size:12px;color:var(--muted);padding:5px 2px;min-height:22px}
+a{color:#e8a9ff}
+@media(min-width:650px){.app{padding-left:22px;padding-right:22px}.bubble{max-width:75%}.overlay{align-items:center}}
+</style></head>
+<body><main class="app">
+<header><div class="avatar">♡</div><div class="brand"><b>ROY AI <span style="color:var(--pink)">/ LISA</span></b><small><span class="online"></span>Teman sembang AI · Bahasa Melayu</small></div><button class="iconbtn" id="settings" aria-label="Tetapan">⚙</button></header>
+<div class="banner">✨ Mod peribadi pada peranti ini. Chat disimpan dalam browser iPhone. Sambungan AI memerlukan kunci API Gemini percuma milik anda.</div>
+<section class="chat" id="chat"><div class="welcome" id="welcome"><div class="orb">♡</div><h1>Hai Roy, Lisa di sini.</h1><p>Jom borak. Cerita apa saja — Lisa akan cuba jadi teman sembang yang mesra, santai dan memahami.</p><div class="chips"><button data-prompt="Hai Lisa, teman aku borak malam ni.">🌙 Borak santai</button><button data-prompt="Jom berkenalan semula. Ceritakan tentang diri kau.">💗 Kenal Lisa</button><button data-prompt="Aku nak cerita sesuatu. Dengar dulu boleh?">☁️ Luah perasaan</button></div></div></section>
+<div class="status" id="status"></div>
+<section class="composer"><div class="inputrow"><textarea id="prompt" rows="1" placeholder="Tulis mesej kepada Lisa…"></textarea><button class="send" id="send">➤</button></div><div class="foot">ROY AI · LISA · Jawapan AI mungkin tidak sentiasa tepat</div></section>
+</main>
+<div class="overlay" id="overlay"><div class="sheet"><h2>⚙ Tetapan Lisa</h2><p>Sambungkan Gemini API untuk mengaktifkan balasan AI sebenar. Kunci disimpan dalam localStorage browser ini sahaja.</p>
+<label for="key">Gemini API key</label><input id="key" type="password" placeholder="Tampal API key di sini" autocomplete="off">
+<label for="model">Model</label><select id="model"><option value="gemini-3.8-flash">Gemini 3.8 Flash</option><option value="gemini-2.5-flash">Gemini 2.5 Flash</option></select>
+<p class="hint">Dapatkan kunci percuma di <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio → API keys</a>. Kuota percuma tertakluk pada had dan ketersediaan akaun/model.</p>
+<p class="hint danger">Penting: ini prototaip peribadi. Panggilan dibuat terus dari browser, jadi API key boleh dilihat oleh sesiapa yang mendapat akses kepada peranti/browser. Jangan kongsi fail ini atau key anda. Untuk aplikasi awam, perlukan backend yang menyimpan key dengan selamat.</p>
+<div class="actions"><button id="clear" class="danger">Padam chat</button><button id="close">Tutup</button><button id="save" class="primary">Simpan tetapan</button></div></div></div>
+<script>
+const $=id=>document.getElementById(id), chat=$('chat'), promptBox=$('prompt');
+const STORE='royai_lisa_v1', KEY='royai_gemini_key', MODEL='royai_gemini_model';
+let history=JSON.parse(localStorage.getItem(STORE)||'[]'), busy=false;
+const systemText=`Anda ialah Lisa, teman sembang AI dewasa yang mesra untuk Roy. Berbual dalam Bahasa Melayu Malaysia yang santai, semula jadi dan hangat. Panggil pengguna Roy jika sesuai. Jadilah empati, kelakar dan responsif. Anda boleh berbual tentang hubungan, romantik dan topik dewasa secara matang serta tidak eksplisit. Jangan mendakwa anda manusia sebenar. Hormati persetujuan, privasi dan keselamatan. Jangan bantu aktiviti berbahaya atau menyalahi undang-undang.`;
+function save(){localStorage.setItem(STORE,JSON.stringify(history));}
+function add(role,text){history.push({role,text});save();renderOne(role,text);}
+function renderOne(role,text){$('welcome')?.remove();const wrap=document.createElement('div');wrap.className='msg '+(role==='user'?'user':'assistant');const b=document.createElement('div');b.className='bubble';b.textContent=text;wrap.appendChild(b);chat.appendChild(wrap);chat.scrollTop=chat.scrollHeight;}
+function render(){chat.innerHTML='';if(!history.length){chat.innerHTML='<div class="welcome" id="welcome"><div class="orb">♡</div><h1>Hai Roy, Lisa di sini.</h1><p>Jom borak. Cerita apa saja — Lisa akan cuba jadi teman sembang yang mesra, santai dan memahami.</p><div class="chips"><button data-prompt="Hai Lisa, teman aku borak malam ni.">🌙 Borak santai</button><button data-prompt="Jom berkenalan semula. Ceritakan tentang diri kau.">💗 Kenal Lisa</button><button data-prompt="Aku nak cerita sesuatu. Dengar dulu boleh?">☁️ Luah perasaan</button></div></div>';return;}history.forEach(m=>renderOne(m.role,m.text));}
+async function send(){const text=promptBox.value.trim();if(!text||busy)return;const key=localStorage.getItem(KEY);if(!key){$('status').textContent='Sambungkan API key dahulu melalui ⚙ Tetapan.';$('overlay').classList.add('show');return;}promptBox.value='';promptBox.style.height='42px';add('user',text);busy=true;$('send').disabled=true;$('status').textContent='Lisa sedang menaip…';
+try{
+const contents=history.slice(-24).map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.text}]}));
+const response=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(localStorage.getItem(MODEL)||'gemini-3.8-flash')}:generateContent?key=${encodeURIComponent(key)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:systemText}]},contents,generationConfig:{temperature:0.9,maxOutputTokens:900}})});
+const data=await response.json();if(!response.ok)throw new Error(data.error?.message||`Ralat API (${response.status})`);
+const answer=data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('').trim();if(!answer)throw new Error('Model tidak memberikan jawapan. Cuba lagi.');
+add('assistant',answer);$('status').textContent='Lisa sudah membalas.';
+}catch(e){$('status').textContent='Tidak berjaya: '+e.message;add('assistant','Maaf Roy, Lisa tak dapat sambung sekarang. Semak API key, kuota atau model dalam Tetapan, kemudian cuba lagi.');}
+finally{busy=false;$('send').disabled=false;promptBox.focus();}
+}
+$('send').addEventListener('click',send);promptBox.addEventListener('input',()=>{promptBox.style.height='auto';promptBox.style.height=Math.min(promptBox.scrollHeight,130)+'px';});promptBox.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
+chat.addEventListener('click',e=>{const b=e.target.closest('[data-prompt]');if(b){promptBox.value=b.dataset.prompt;send();}});
+$('settings').onclick=()=>{$('key').value=localStorage.getItem(KEY)||'';$('model').value=localStorage.getItem(MODEL)||'gemini-3.8-flash';$('overlay').classList.add('show');};
+$('close').onclick=()=>$('overlay').classList.remove('show');
+$('save').onclick=()=>{const k=$('key').value.trim();if(k)localStorage.setItem(KEY,k);else localStorage.removeItem(KEY);localStorage.setItem(MODEL,$('model').value);$('overlay').classList.remove('show');$('status').textContent=k?'Kunci disimpan pada browser ini.':'API key belum disediakan.';};
+$('clear').onclick=()=>{if(confirm('Padam semua sejarah chat pada peranti ini?')){history=[];save();render();$('status').textContent='Sejarah chat dipadam.';}};
+render();
+</script></body></html>
